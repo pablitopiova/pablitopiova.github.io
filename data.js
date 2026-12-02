@@ -1135,22 +1135,6 @@ window.SITE = {
    "featured": false
   },
   {
-   "id": "p-1b76e439-2",
-   "type": "video",
-   "date": "2025-06-18",
-   "dateApprox": false,
-   "title": "Microsoft Reactor - Lo mejor de Microsoft Build",
-   "area": "Microsoft Foundry",
-   "pillar": "Microsoft Foundry & models",
-   "role": "Contributor",
-   "description": "Session reviewing everything you need to know about Microsoft Build 2025 and its key announcements for developers. Delivered as a speaker at Microsoft Reactor.",
-   "thumbGenerated": false,
-   "url": "https://youtube.com/watch?v=9X3F7GJZhz8",
-   "source": "youtube",
-   "thumb": "https://i.ytimg.com/vi/9X3F7GJZhz8/hqdefault.jpg",
-   "featured": false
-  },
-  {
    "id": "p-b5160a5a",
    "type": "mentoring",
    "date": "2025-03-31",
@@ -3311,22 +3295,6 @@ window.SITE = {
    "featured": false
   },
   {
-   "id": "p-6cb97558-2",
-   "type": "talk",
-   "date": "2022-06-06",
-   "dateApprox": false,
-   "title": "Microsoft Build: Unpacking the Tech: Codificar aplicaciones nativas de la nube",
-   "area": "DevOps",
-   "pillar": "Unassigned",
-   "role": "Speaker",
-   "description": "This session will focus on secure upgrades/advancements in developing and testing your next great app and doing your best work with any language, any framework, any cloud. This session will focus on building cloud-native apps as well as DevOps with the latest from GitHub, Visual Studio, and Azure.",
-   "thumbGenerated": false,
-   "url": "https://youtube.com/watch?v=DkbTp_BdznE",
-   "source": "youtube",
-   "thumb": "https://i.ytimg.com/vi/DkbTp_BdznE/hqdefault.jpg",
-   "featured": false
-  },
-  {
    "id": "p-4485d518",
    "type": "talk",
    "date": "2022-06-08",
@@ -3804,22 +3772,6 @@ window.SITE = {
    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7528516809273044992/",
    "source": "linkedin_post",
    "thumb": "assets/thumbs/m-nov-ignite-keynote.jpg",
-   "featured": false
-  },
-  {
-   "id": "m-nov-ignite-article-share",
-   "type": "blog",
-   "date": "2026-11-18",
-   "dateApprox": false,
-   "title": "Hello from Microsoft Ignite in San Francisco",
-   "area": "Microsoft Foundry",
-   "pillar": "Microsoft Foundry & models",
-   "role": "Author",
-   "description": "I shared my Microsoft Ignite 2026 article from San Francisco, highlighting the value of learning from company data and practical questions for AI planning in 2027.",
-   "thumbGenerated": false,
-   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7528923198038380544/",
-   "source": "linkedin_post",
-   "thumb": "assets/thumbs/m-nov-ignite-article-share.png",
    "featured": false
   },
   {

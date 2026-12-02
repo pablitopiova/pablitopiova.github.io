@@ -81,17 +81,24 @@ function card(i, cls = "item", tag = "li") {
   return li;
 }
 
-function render() {
+const PAGE = 24;
+let limit = PAGE;
+function render(keepLimit = false) {
+  if (!keepLimit) limit = PAGE;
   const list = items.filter((i) =>
     (state.type === "all" || i.type === state.type) &&
     (state.year === "all" || yearOf(i) === state.year) &&
     (state.pillar === "all" || i.pillar === state.pillar) &&
     (!state.q || [i.title, i.description, i.area, i.pillar].join(" ").toLowerCase().includes(state.q)));
+  const shown = list.slice(0, limit);
+  const left = list.length - shown.length;
   $("empty").hidden = list.length > 0;
-  $("count").textContent = `${list.length} results`;
+  $("count").textContent = left > 0 ? `Showing ${shown.length} of ${list.length}` : `${list.length} results`;
+  $("showMore").hidden = left <= 0;
+  $("showMore").textContent = `Show ${Math.min(left, PAGE)} more (${left} left)`;
   const out = [];
   let last;
-  for (const i of list) {
+  for (const i of shown) {
     if (yearOf(i) !== last) { last = yearOf(i); out.push(el("li", { className: "year", textContent: last })); }
     out.push(card(i));
   }
@@ -100,6 +107,14 @@ function render() {
 
 Object.entries(S.links).filter(([, u]) => u).forEach(([k, u]) =>
   $("footLinks").append(el("a", { href: u, target: "_blank", rel: "noopener", textContent: LABELS[k] || k })));
+
+$("showMore").onclick = () => { limit += PAGE; render(true); };
+
+const navToggle = $("navToggle");
+const setNav = (open) => { navToggle.setAttribute("aria-expanded", String(open)); $("navLinks").classList.toggle("open", open); };
+navToggle.onclick = () => setNav(navToggle.getAttribute("aria-expanded") !== "true");
+$("navLinks").addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
 
 chips();
 render();
@@ -111,16 +126,21 @@ const ICONS = {
   lead: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15.5 14.3c3 0 5.5 2 5.5 5.2"/></svg>',
 };
 const goFilter = (o) => { Object.assign(state, { type: "all", pillar: "all" }, o); $("pillarFilter").value = state.pillar; chips(); render(); $("contributions").scrollIntoView(); };
-const recent = (fn, n = 3) => items.filter((i) => !i.dateApprox && fn(i)).slice(0, n);
+// "Latest" lists skip short LinkedIn posts and clips, so each pillar leads with substantial work.
+const substantial = (i) => i.source !== "linkedin_post" || ["article", "code"].includes(i.type);
+const recent = (fn, n = 3) => items.filter((i) => !i.dateApprox && substantial(i) && fn(i)).slice(0, n);
 [
   { ico: "build", title: "Build", text: "AI agents with Microsoft Foundry, Azure and .NET, from prototype to production.",
-    stat: `${items.filter((i) => i.pillar === "Microsoft Foundry & models").length} contributions`, filter: { pillar: "Microsoft Foundry & models" },
-    list: recent((i) => i.pillar === "Microsoft Foundry & models" && ["code", "blog", "article", "video", "talk"].includes(i.type)) },
+    stat: `${items.filter((i) => i.pillar === "Microsoft Foundry & models").length} contributions`,
+    links: [["See all →", { pillar: "Microsoft Foundry & models" }]],
+    list: recent((i) => i.pillar === "Microsoft Foundry & models" && ["code", "article", "video", "talk"].includes(i.type)) },
   { ico: "teach", title: "Teach", text: "Talks, livestreams and videos for developers, including Microsoft Reactor.",
-    stat: `${count("talk")} talks · ${count("video")} videos`, filter: { type: "talk" },
+    stat: `${count("talk")} talks · ${count("video")} videos`,
+    links: [["Talks →", { type: "talk" }], ["Videos →", { type: "video" }]],
     list: recent((i) => i.type === "talk" || i.type === "video") },
   { ico: "lead", title: "Lead communities", text: "Organizer of .NET Baires and Global AI Sarasota.",
-    stat: `${count("community")} community events`, filter: { type: "community" },
+    stat: `${count("community")} community events`,
+    links: [["See all →", { type: "community" }]],
     list: recent((i) => i.type === "community") },
 ].forEach((p) => {
   const ico = el("span", { className: "ico" });
@@ -129,7 +149,8 @@ const recent = (fn, n = 3) => items.filter((i) => !i.dateApprox && fn(i)).slice(
     const b = el("button", { type: "button", className: "recent-item", onclick: () => openDetail(i) }, el("span", { textContent: i.title }), el("small", { textContent: fmt(i) }));
     return el("li", {}, b);
   }));
-  const all = el("button", { type: "button", className: "more", textContent: "See all →", onclick: () => goFilter(p.filter) });
+  const mores = el("div", { className: "mores" }, ...p.links.map(([label, filter]) =>
+    el("button", { type: "button", className: "more", textContent: label, onclick: () => goFilter(filter) })));
   $("pillars").append(el("article", { className: "pillar" }, ico, el("h3", { textContent: p.title }), el("p", { textContent: p.text }),
-    el("div", { className: "stat-line", textContent: p.stat }), el("div", { className: "recent-h", textContent: "Latest" }), ul, all));
+    el("div", { className: "stat-line", textContent: p.stat }), el("div", { className: "recent-h", textContent: "Latest" }), ul, mores));
 });

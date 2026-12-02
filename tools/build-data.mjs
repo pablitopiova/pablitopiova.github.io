@@ -97,6 +97,8 @@ let i = 0;
 for (const c of visible) {
   const uid = seen.has(c.id) ? `${c.id}-${seen.get(c.id) + 1}` : c.id;
   seen.set(c.id, (seen.get(c.id) || 0) + 1);
+  // hideIds: duplicates of another entry (e.g. the post that shares an article already listed).
+  if ((profile.hideIds || []).includes(uid)) continue;
   let thumb = (profile.thumbOverrides || {})[uid] || (await thumbFor(c));
   if (thumb.startsWith("assets/thumbs/") && BAD_SIZES.has(fs.statSync(path.join(root, thumb)).size)) thumb = "";
   let generated = false;
@@ -126,6 +128,6 @@ for (const c of visible) {
 }
 
 const out = { ...profile, items };
-delete out.hideTypes; delete out.thumbOverrides; delete out.featured; delete out.thumbRules; delete out.descOverrides;
+delete out.hideTypes; delete out.hideIds; delete out.thumbOverrides; delete out.featured; delete out.thumbRules; delete out.descOverrides;
 fs.writeFileSync(path.join(root, "data.js"), "// Generado por tools/build-data.mjs. No editar a mano.\nwindow.SITE = " + JSON.stringify(out, null, 1) + ";\n");
 console.log(`OK: ${items.length} items, ${items.filter((x) => x.thumb).length} con miniatura`);

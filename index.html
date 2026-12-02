@@ -7,13 +7,23 @@
   <meta name="description" content="Pablo Piovano is Director of AI at OZ Digital, Microsoft MVP and Docker Captain. Talks, community and content on AI agents, Microsoft Foundry, .NET and containers.">
   <meta property="og:title" content="Pablo Piovano · Microsoft MVP & Docker Captain">
   <meta property="og:description" content="Talks, events, videos and articles on AI, Azure, Microsoft Foundry, .NET and containers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pablitopiova.github.io/">
+  <meta property="og:image" content="https://pablitopiova.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pablo Piovano, Microsoft MVP and Docker Captain">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <nav class="nav">
     <div class="wrap nav-in">
       <a class="brand" href="#top"><img class="logo" src="assets/brand/logo.png" alt="" height="32"><span>Pablo Piovano</span></a>
-      <div class="nav-links">
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
         <a href="#about">What I do</a>
         <a href="#bookSec">Book</a>
         <a href="#communitiesSec">Communities</a>
@@ -84,7 +94,8 @@
       </div>
       <p id="count" class="meta"></p>
       <ol id="timeline" class="grid"></ol>
-      <p id="empty" class="empty" hidden>Sin resultados.</p>
+      <button id="showMore" class="show-more" type="button" hidden></button>
+      <p id="empty" class="empty" hidden>No results. Try another filter or search term.</p>
     </section>
   </main>
 

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Source for assets/og.png (1200x630). Regenerate with: node tools/make-og.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+  body{font-family:"Segoe UI",system-ui,sans-serif;color:#fff;background:linear-gradient(120deg,#001a4d 0%,#0067b8 60%,#2b88d8 100%);display:flex;align-items:center}
+  .in{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;padding:0 80px;width:100%}
+  .role{margin:0 0 10px;font-size:30px;font-weight:600;color:#9fd0ff}
+  h1{margin:0;font-size:84px;line-height:1.05;font-weight:600}
+  .headline{margin:22px 0 0;font-size:40px;font-weight:300;line-height:1.25;max-width:15em}
+  .url{margin:40px 0 0;font-size:26px;opacity:.85}
+  .badges{display:flex;flex-direction:column;gap:20px}
+  .mvp{width:300px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:block}
+  .docker{display:flex;align-items:center;gap:16px;background:#fff;border-radius:6px;padding:16px 22px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .docker b{display:block;font-size:30px;line-height:1.1;color:#0b214a}
+  .docker span{font-size:22px;color:#1d63ed;font-weight:600}
+</style>
+</head>
+<body>
+  <div class="in">
+    <div>
+      <p class="role">Director of AI at OZ Digital</p>
+      <h1>Pablo Piovano</h1>
+      <p class="headline">I take AI agents from demo to production, and teach developers how.</p>
+      <p class="url">pablitopiova.github.io</p>
+    </div>
+    <div class="badges">
+      <img class="mvp" src="../assets/brand/mvp.png" alt="">
+      <div class="docker"><img src="../assets/brand/docker.svg" width="72" height="72" alt=""><div><b>Docker</b><span>Captain</span></div></div>
+    </div>
+  </div>
+</body>
+</html>
