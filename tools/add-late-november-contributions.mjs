@@ -7,6 +7,19 @@ const data = JSON.parse(fs.readFileSync(dataFile, "utf8"));
 
 const entries = [
   {
+    id: "m-nov-agentmemory-wedding-test",
+    title: "AgentMemory for .NET: the go-live test behind releases 2.2.0 to 2.3.1",
+    type: "code",
+    portal_type: "Open Source/Project/Sample code/Tools",
+    area: ".NET",
+    pillar_draft: ".NET y herramientas de desarrollo",
+    role: "Contributor",
+    date: "2026-11-16",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7528214929514938368/",
+    links: [{ label: "José Luis Latorre's write-up", url: "https://www.linkedin.com/pulse/my-agent-memory-forgot-wedding-easy-bug-jose-luis-latorre-j2j9e/" }],
+    description_portal: "I tested José Luis Latorre's open source AgentMemory library for .NET with a realistic scenario: a tech lead asking her agent to plan go-live week, with her sister's wedding in the middle of it. The memory held the trip but never looked for it. The test surfaced five silent failures, none of which raised an error, that he fixed across releases 2.2.0, 2.3.0 and 2.3.1, crediting my test.",
+  },
+  {
     id: "m-nov-ignite-takeaways-video",
     title: "Microsoft Ignite 2026: where a lasting AI advantage comes from",
     type: "video",
@@ -71,4 +84,4 @@ for (const entry of entries) {
 }
 
 fs.writeFileSync(dataFile, JSON.stringify(data, null, 2));
-console.log(`Added ${added} late-November LinkedIn posts`);
+console.log(`Added ${added} late-November contributions`);

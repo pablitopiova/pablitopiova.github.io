@@ -3869,6 +3869,22 @@ window.SITE = {
    "source": "other",
    "thumb": "assets/thumbs/m-dec-ai-agents-day-2026.svg",
    "featured": false
+  },
+  {
+   "id": "m-nov-agentmemory-wedding-test",
+   "type": "code",
+   "date": "2026-11-16",
+   "dateApprox": false,
+   "title": "AgentMemory for .NET: the go-live test behind releases 2.2.0 to 2.3.1",
+   "area": ".NET",
+   "pillar": ".NET & developer tools",
+   "role": "Contributor",
+   "description": "I tested José Luis Latorre's open source AgentMemory library for .NET with a realistic scenario: a tech lead asking her agent to plan go-live week, with her sister's wedding in the middle of it. The memory held the trip but never looked for it. The test surfaced five silent failures, none of which raised an error, that he fixed across releases 2.2.0, 2.3.0 and 2.3.1, crediting my test.",
+   "thumbGenerated": false,
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7528214929514938368/",
+   "source": "linkedin_post",
+   "thumb": "assets/thumbs/m-nov-agentmemory-wedding-test.png",
+   "featured": false
   }
  ]
 };
