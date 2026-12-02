@@ -40,9 +40,87 @@ $("yearFilter").onchange = (e) => { state.year = e.target.value; render(); };
 $("pillarFilter").onchange = (e) => { state.pillar = e.target.value; render(); };
 $("search").oninput = (e) => { state.q = e.target.value.toLowerCase(); render(); };
 
+// Inline player: YouTube videos and LinkedIn posts (whose embed plays the post's own video).
+const ytId = (u) => u.match(/[?&]v=([\w-]{11})/)?.[1] || u.match(/youtu\.be\/([\w-]{11})/)?.[1] || u.match(/youtube\.com\/(?:live|embed|shorts)\/([\w-]{11})/)?.[1];
+function embedFor(i) {
+  if (!i.url) return null;
+  const yt = i.source === "youtube" && ytId(i.url);
+  if (yt) return { src: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`, label: "Play video" };
+  const urn = i.source === "linkedin_post" && i.url.match(/urn:li:(?:activity|share|ugcPost):\d+/)?.[0];
+  if (urn) return { src: `https://www.linkedin.com/embed/feed/update/${urn}`, label: ["video", "talk"].includes(i.type) ? "Watch here" : "View post here", li: true };
+  return null;
+}
+const isVideo = (i) => embedFor(i) && (i.source === "youtube" || ["video", "talk"].includes(i.type));
+const stopPlayer = () => $("dMedia").querySelector("iframe")?.remove();
+$("detail").addEventListener("close", stopPlayer);
+
+// Deep links (#c-<id>), share and previous/next browse the list currently on screen.
+let currentList = items;
+let current = null;
+const linkFor = (i) => location.origin + location.pathname + "#c-" + encodeURIComponent(i.id);
+const browseList = () => (currentList.includes(current) ? currentList : items);
+const step = (dir) => {
+  const list = browseList();
+  const next = list[list.indexOf(current) + dir];
+  if (next) openDetail(next);
+};
+$("dPrev").onclick = () => step(-1);
+$("dNext").onclick = () => step(1);
+$("detail").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+});
+const canShare = matchMedia("(pointer:coarse)").matches && !!navigator.share;
+$("dShare").onclick = async () => {
+  const url = linkFor(current);
+  if (canShare) return navigator.share({ title: current.title, url }).catch(() => {});
+  try {
+    await navigator.clipboard.writeText(url);
+    $("dShare").textContent = "Link copied ✓";
+    setTimeout(() => { $("dShare").textContent = "Copy link"; }, 2000);
+  } catch {
+    prompt("Copy this link:", url);
+  }
+};
+$("detail").addEventListener("close", () => {
+  if (location.hash.startsWith("#c-")) history.replaceState(null, "", location.pathname + location.search);
+});
+function openFromHash() {
+  if (!location.hash.startsWith("#c-")) return;
+  const id = decodeURIComponent(location.hash.slice(3));
+  const i = items.find((x) => x.id === id);
+  if (i) openDetail(i);
+}
+addEventListener("hashchange", openFromHash);
+
 function openDetail(i) {
   const d = $("detail");
+  current = i;
+  stopPlayer();
+  history.replaceState(null, "", "#c-" + encodeURIComponent(i.id));
+  const list = browseList();
+  const pos = list.indexOf(i);
+  $("dPrev").disabled = pos <= 0;
+  $("dNext").disabled = pos >= list.length - 1;
+  $("dPos").textContent = `${pos + 1} of ${list.length}`;
+  $("dShare").textContent = canShare ? "Share" : "Copy link";
+  const embed = embedFor(i);
+  $("dMedia").hidden = !i.thumb && !embed;
+  $("dMedia").classList.toggle("noimg", !i.thumb);
   $("dImg").hidden = !i.thumb;
+  const play = $("dPlay");
+  play.hidden = !embed;
+  if (embed) {
+    play.replaceChildren(el("span", { textContent: embed.label }));
+    play.setAttribute("aria-label", embed.label + ": " + i.title);
+    play.onclick = () => {
+      const f = el("iframe", { src: embed.src, title: i.title, className: embed.li ? "li" : "", allowFullscreen: true });
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      $("dImg").hidden = true;
+      play.hidden = true;
+      $("dMedia").append(f);
+    };
+  }
   if (i.thumb) {
     $("dImg").onerror = function () { imageFallback(this, i); };
     $("dImg").src = i.thumb;
@@ -55,7 +133,8 @@ function openDetail(i) {
   const link = $("dLink");
   link.hidden = !i.url;
   link.href = i.url || "#";
-  d.showModal();
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
 }
 $("detail").addEventListener("click", (e) => { if (e.target === e.currentTarget || e.target.closest("[data-close]")) e.currentTarget.close(); });
 
@@ -69,7 +148,7 @@ function card(i, cls = "item", tag = "li") {
   const title = el("h3", { textContent: i.title });
   const meta = [i.role, SOURCES[i.source], fmt(i)].filter(Boolean).join(" · ");
   const img = i.thumb && el("img", { src: i.thumb, alt: "", loading: "lazy", onerror() { imageFallback(this, i); } });
-  const thumb = img && el("div", { className: "thumb" }, img);
+  const thumb = img && el("div", { className: isVideo(i) ? "thumb playable" : "thumb" }, img);
   const body = el("div", { className: "body" }, el("span", { className: "kind", textContent: TYPES[i.type] || "" }), title, el("div", { className: "meta", textContent: meta }),
     i.description && el("p", { className: "desc", textContent: i.description }),
     i.pillar && i.pillar !== "Unassigned" && el("span", { className: "tag", textContent: i.pillar }));
@@ -90,6 +169,7 @@ function render(keepLimit = false) {
     (state.year === "all" || yearOf(i) === state.year) &&
     (state.pillar === "all" || i.pillar === state.pillar) &&
     (!state.q || [i.title, i.description, i.area, i.pillar].join(" ").toLowerCase().includes(state.q)));
+  currentList = list;
   const shown = list.slice(0, limit);
   const left = list.length - shown.length;
   $("empty").hidden = list.length > 0;
@@ -118,6 +198,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(fal
 
 chips();
 render();
+openFromHash();
 
 $("ctaLinkedIn").href = S.links.linkedin;
 const ICONS = {

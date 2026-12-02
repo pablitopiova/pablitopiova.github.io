@@ -112,13 +112,24 @@
 
   <dialog id="detail" aria-labelledby="dTitle">
     <button class="close" data-close aria-label="Close">×</button>
-    <img id="dImg" alt="">
+    <div id="dMedia" class="media">
+      <img id="dImg" alt="">
+      <button id="dPlay" class="play" type="button" hidden></button>
+    </div>
     <p id="dNote" class="note" hidden>Illustrative image generated with AI.</p>
     <h2 id="dTitle"></h2>
     <p id="dMeta" class="meta"></p>
     <p id="dDesc" class="dDesc"></p>
     <div id="dTags"></div>
-    <a id="dLink" class="btn" target="_blank" rel="noopener">View original content ↗</a>
+    <div class="actions">
+      <a id="dLink" class="btn" target="_blank" rel="noopener">View original content ↗</a>
+      <button id="dShare" class="btn ghost" type="button">Copy link</button>
+    </div>
+    <nav class="dnav" aria-label="Browse contributions">
+      <button id="dPrev" type="button">‹ Previous</button>
+      <span id="dPos"></span>
+      <button id="dNext" type="button">Next ›</button>
+    </nav>
   </dialog>
   <script src="data.js"></script>
   <script src="app.js"></script>
