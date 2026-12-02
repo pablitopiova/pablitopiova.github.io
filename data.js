@@ -3821,6 +3821,54 @@ window.SITE = {
    "source": "linkedin_post",
    "thumb": "assets/thumbs/m-nov-ignite-article-share.png",
    "featured": false
+  },
+  {
+   "id": "m-nov-ignite-takeaways-video",
+   "type": "video",
+   "date": "2026-11-23",
+   "dateApprox": false,
+   "title": "Microsoft Ignite 2026: where a lasting AI advantage comes from",
+   "area": "Microsoft Foundry",
+   "pillar": "Community & leadership",
+   "role": "Author",
+   "description": "A short video with my takeaway from Microsoft Ignite 2026, after the keynote, the hands-on labs I supported as a proctor and conversations at the booths: with everyone using the same frontier models, the lasting advantage is the system you build around them.",
+   "thumbGenerated": false,
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530711482003705856/",
+   "source": "linkedin_post",
+   "thumb": "assets/thumbs/m-nov-ignite-takeaways-video.jpg",
+   "featured": false
+  },
+  {
+   "id": "m-nov-netbaires-conf-2026",
+   "type": "blog",
+   "date": "2026-11-24",
+   "dateApprox": false,
+   "title": ".NET-Baires Conf 2026",
+   "area": ".NET",
+   "pillar": "Community & leadership",
+   "role": "Organizer",
+   "description": "I invited the community to .NET-Baires Conf 2026, a free online event with sessions on AI in .NET, Aspire 17, .NET 11 and .NET MAUI.",
+   "thumbGenerated": false,
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531021690806534144/",
+   "source": "linkedin_post",
+   "thumb": "assets/thumbs/m-nov-netbaires-conf-2026.jpg",
+   "featured": false
+  },
+  {
+   "id": "m-dec-ai-agents-day-2026",
+   "type": "community",
+   "date": "2026-12-04",
+   "dateApprox": false,
+   "title": "AI Agents Day 2026: organizing team",
+   "area": "Community",
+   "pillar": "Community & leadership",
+   "role": "Organizer",
+   "description": "Co-organizer of the first AI Agents Day, a free online technical event for Latin American tech communities on engineering AI agents: MCP, AGENTS.md, Agent2Agent (A2A), agentgateway and Agent Router, Docker Sandboxes (MicroVMs), ADK, multi-agent architectures and AI governance for agents in production. Organized together with Docker Captains and community leaders from across the region.",
+   "thumbGenerated": false,
+   "url": "https://aiagents.day/",
+   "source": "other",
+   "thumb": "assets/thumbs/m-dec-ai-agents-day-2026.svg",
+   "featured": false
   }
  ]
 };
