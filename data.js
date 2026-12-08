@@ -3837,6 +3837,38 @@ window.SITE = {
    "source": "linkedin_post",
    "thumb": "assets/thumbs/m-nov-agentmemory-wedding-test.png",
    "featured": false
+  },
+  {
+   "id": "m-dec-foundry-agents-net-part1",
+   "type": "article",
+   "date": "2026-12-08",
+   "dateApprox": false,
+   "title": "From idea to production agent: Microsoft Foundry Toolkit with .NET (Foundry Agents in .NET, part 1)",
+   "area": "Microsoft Foundry",
+   "pillar": "Microsoft Foundry & models",
+   "role": "Author",
+   "description": "Part 1 of the four-part series \"Foundry Agents in .NET\": the whole path from idea to production agent in C#. Prototype a prompt agent with no code, move to C# with typed tools so the math lives in code, host it in Microsoft Foundry with a few lines of Microsoft Agent Framework, debug it locally with Agent Inspector and ship it with azd. The sales analyst agent for a fictional retailer finds that the top store by sales has the lowest margin, with numbers that match the data to the dollar.",
+   "thumbGenerated": false,
+   "url": "https://www.linkedin.com/pulse/from-idea-production-agent-microsoft-foundry-toolkit-net-piovano-gquce/",
+   "source": "linkedin_article",
+   "thumb": "assets/thumbs/m-dec-foundry-agents-net-part1.jpg",
+   "featured": false
+  },
+  {
+   "id": "m-dec-foundry-agents-dotnet-repo",
+   "type": "code",
+   "date": "2026-12-08",
+   "dateApprox": false,
+   "title": "foundry-agents-dotnet: a C# agent with Microsoft Agent Framework, hosted in Microsoft Foundry",
+   "area": ".NET",
+   "pillar": "Microsoft Foundry & models",
+   "role": "Author",
+   "description": "Companion code for the \"Foundry Agents in .NET\" series: a C# sales analyst agent for a fictional Gulf Coast retailer, built with Microsoft Agent Framework and hosted in Microsoft Foundry. Each part has a git tag, so the code can be checked out exactly as shown. Part 1 covers typed tools, local debugging with Agent Inspector and deployment with azd; next parts add a Foundry Toolbox with MCP, multi-agent workflows and publishing to Teams and Microsoft 365 Copilot.",
+   "thumbGenerated": false,
+   "url": "https://github.com/ppiova/foundry-agents-dotnet",
+   "source": "github",
+   "thumb": "assets/thumbs/m-dec-foundry-agents-dotnet-repo-github.png",
+   "featured": false
   }
  ]
 };
