@@ -3925,7 +3925,7 @@ window.SITE = {
    "thumbGenerated": false,
    "url": "https://github.com/ppiova/docker-ai-for-beginners",
    "source": "github",
-   "thumb": "assets/thumbs/m-dec-docker-ai-for-beginners-github.png",
+   "thumb": "assets/thumbs/m-dec-docker-trust-coding-agent-article.jpg",
    "featured": true
   },
   {
