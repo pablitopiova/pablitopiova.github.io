@@ -11,6 +11,8 @@ const thumbDir = path.join(root, "assets/thumbs");
 fs.mkdirSync(thumbDir, { recursive: true });
 
 const HIDE_TYPES = new Set(profile.hideTypes || []);
+// featured: [{ id, note }] in display order; note is the short reason shown on the card.
+const FEATURED = (profile.featured || []).map((f) => (typeof f === "string" ? { id: f, note: "" } : f));
 const UA = "Mozilla/5.0 (compatible; Twitterbot/1.0)";
 // Imágenes genéricas descartadas: placeholder "Posted on LinkedIn" y favicons
 const BAD_SIZES = new Set([34857, 32988]);
@@ -122,12 +124,13 @@ for (const c of visible) {
     url: c.url_kind === "linkedin_profile" ? "" : c.url || "",
     source: c.url_kind,
     thumb,
-    featured: !!c.featured || (profile.featured || []).includes(c.id),
+    featured: !!c.featured || FEATURED.some((f) => f.id === uid),
   });
   if (++i % 25 === 0) console.log(`${i}/${visible.length}`);
 }
 
-const out = { ...profile, items };
-delete out.hideTypes; delete out.hideIds; delete out.thumbOverrides; delete out.featured; delete out.thumbRules; delete out.descOverrides;
+const out = { ...profile, items, featured: FEATURED.filter((f) => items.some((x) => x.id === f.id)) };
+for (const f of FEATURED) if (!out.featured.includes(f)) console.warn(`Featured id not found: ${f.id}`);
+delete out.hideTypes; delete out.hideIds; delete out.thumbOverrides; delete out.thumbRules; delete out.descOverrides;
 fs.writeFileSync(path.join(root, "data.js"), "// Generado por tools/build-data.mjs. No editar a mano.\nwindow.SITE = " + JSON.stringify(out, null, 1) + ";\n");
 console.log(`OK: ${items.length} items, ${items.filter((x) => x.thumb).length} con miniatura`);

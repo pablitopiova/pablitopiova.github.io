@@ -58,11 +58,12 @@ $("detail").addEventListener("close", stopPlayer);
 let currentList = items;
 let current = null;
 const linkFor = (i) => location.origin + location.pathname + "#c-" + encodeURIComponent(i.id);
-const browseList = () => (currentList.includes(current) ? currentList : items);
+let pinnedList = null;
+const browseList = () => [pinnedList, currentList].find((l) => l?.includes(current)) || items;
 const step = (dir) => {
   const list = browseList();
   const next = list[list.indexOf(current) + dir];
-  if (next) openDetail(next);
+  if (next) showDetail(next);
 };
 $("dPrev").onclick = () => step(-1);
 $("dNext").onclick = () => step(1);
@@ -91,9 +92,13 @@ function openFromHash() {
   const i = items.find((x) => x.id === id);
   if (i) openDetail(i);
 }
+function openDetail(i, list = null) {
+  pinnedList = list;
+  showDetail(i);
+}
 addEventListener("hashchange", openFromHash);
 
-function openDetail(i) {
+function showDetail(i) {
   const d = $("detail");
   current = i;
   stopPlayer();
@@ -144,19 +149,19 @@ function imageFallback(img, i) {
   img.src = "assets/themes/build.jpg";
 }
 
-function card(i, cls = "item", tag = "li") {
+function card(i, cls = "item", tag = "li", note = "", list = null) {
   const title = el("h3", { textContent: i.title });
   const meta = [i.role, SOURCES[i.source], fmt(i)].filter(Boolean).join(" · ");
   const img = i.thumb && el("img", { src: i.thumb, alt: "", loading: "lazy", onerror() { imageFallback(this, i); } });
   const thumb = img && el("div", { className: isVideo(i) ? "thumb playable" : "thumb" }, img);
-  const body = el("div", { className: "body" }, el("span", { className: "kind", textContent: TYPES[i.type] || "" }), title, el("div", { className: "meta", textContent: meta }),
+  const body = el("div", { className: "body" }, el("span", { className: "kind", textContent: TYPES[i.type] || "" }), note && el("span", { className: "why", textContent: note }), title, el("div", { className: "meta", textContent: meta }),
     i.description && el("p", { className: "desc", textContent: i.description }),
     i.pillar && i.pillar !== "Unassigned" && el("span", { className: "tag", textContent: i.pillar }));
   const li = el(tag, { className: cls, tabIndex: 0 }, thumb, body);
   li.setAttribute("role", "button");
   li.setAttribute("aria-label", "View details: " + i.title);
-  li.onclick = () => openDetail(i);
-  li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(i); } };
+  li.onclick = () => openDetail(i, list);
+  li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(i, list); } };
   return li;
 }
 
@@ -198,6 +203,12 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(fal
 
 chips();
 render();
+
+// Featured work: picked in data/profile.json (featured: [{ id, note }]), shown in that order.
+const featured = (S.featured || []).map((f) => ({ item: items.find((i) => i.id === f.id), note: f.note })).filter((f) => f.item);
+const featuredList = featured.map((f) => f.item);
+$("featured").replaceChildren(...featured.map((f) => card(f.item, "item", "li", f.note, featuredList)));
+$("featuredSec").hidden = !featured.length;
 openFromHash();
 
 $("ctaLinkedIn").href = S.links.linkedin;

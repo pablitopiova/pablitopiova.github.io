@@ -13,6 +13,32 @@ window.SITE = {
   "Microsoft MVP",
   "Docker Captain"
  ],
+ "featured": [
+  {
+   "id": "m-dec-docker-ai-for-beginners",
+   "note": "New · free course in English and Spanish"
+  },
+  {
+   "id": "m-dec-foundry-agents-net-part1",
+   "note": "Series part 1 of 4 · C# agents in Microsoft Foundry"
+  },
+  {
+   "id": "m-dec-foundry-agents-net-part2",
+   "note": "Series part 2 of 4 · Foundry Toolboxes and MCP"
+  },
+  {
+   "id": "m-c103-c104",
+   "note": "Diagnose 429s before you scale"
+  },
+  {
+   "id": "p-20b99baa",
+   "note": "Field notes · MAI models in Microsoft Foundry"
+  },
+  {
+   "id": "p-e9ba6ab2",
+   "note": "Run models locally with Docker"
+  }
+ ],
  "items": [
   {
    "id": "p-9a838f5d",
@@ -172,7 +198,7 @@ window.SITE = {
    "url": "https://linkedin.com/pulse/docker-model-runner-models-new-containers-pablo-piovano-ibljf",
    "source": "linkedin_article",
    "thumb": "assets/thumbs/p-e9ba6ab2.png",
-   "featured": false
+   "featured": true
   },
   {
    "id": "p-5a3c0210",
@@ -300,7 +326,7 @@ window.SITE = {
    "url": "https://linkedin.com/pulse/four-mai-capabilities-one-live-app-field-notes-from-foundry-piovano-fomse",
    "source": "linkedin_article",
    "thumb": "assets/thumbs/p-20b99baa.png",
-   "featured": false
+   "featured": true
   },
   {
    "id": "p-431ef423",
@@ -3372,7 +3398,7 @@ window.SITE = {
    "url": "https://www.linkedin.com/pulse/throttling-microsoft-foundry-what-check-before-adding-pablo-piovano-cg6ue",
    "source": "linkedin_article",
    "thumb": "assets/thumbs/m-c103-c104.png",
-   "featured": false
+   "featured": true
   },
   {
    "id": "m-c105-foundry",
@@ -3852,7 +3878,7 @@ window.SITE = {
    "url": "https://www.linkedin.com/pulse/from-idea-production-agent-microsoft-foundry-toolkit-net-piovano-gquce/",
    "source": "linkedin_article",
    "thumb": "assets/thumbs/m-dec-foundry-agents-net-part1.jpg",
-   "featured": false
+   "featured": true
   },
   {
    "id": "m-dec-foundry-agents-dotnet-repo",
@@ -3884,7 +3910,7 @@ window.SITE = {
    "url": "https://www.linkedin.com/pulse/one-toolbox-rule-them-all-foundry-toolboxes-mcp-net-pablo-piovano-o2lzc/",
    "source": "linkedin_article",
    "thumb": "assets/thumbs/m-dec-foundry-agents-net-part2.jpg",
-   "featured": false
+   "featured": true
   },
   {
    "id": "m-dec-docker-ai-for-beginners",
@@ -3900,7 +3926,7 @@ window.SITE = {
    "url": "https://github.com/ppiova/docker-ai-for-beginners",
    "source": "github",
    "thumb": "assets/thumbs/m-dec-docker-ai-for-beginners-github.png",
-   "featured": false
+   "featured": true
   },
   {
    "id": "m-dec-docker-trust-coding-agent-article",
